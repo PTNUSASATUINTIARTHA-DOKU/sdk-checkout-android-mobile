@@ -245,12 +245,12 @@ class PaymentBottomSheet() : BottomSheetDialogFragment(), PaymentBottomSheetList
         DokuConfig.colorPallete
             ?.takeIf { it.isNotBlank() }
             ?.let { color ->
-            val parsedColor = Color.parseColor(color)
-            btnPayNow.backgroundTintList =
-                ColorStateList.valueOf(parsedColor)
-            totalPayment.setTextColor(parsedColor)
-            tvCountdown.setTextColor(parsedColor)
-        }
+                val parsedColor = Color.parseColor(color)
+                btnPayNow.backgroundTintList =
+                    ColorStateList.valueOf(parsedColor)
+                totalPayment.setTextColor(parsedColor)
+                tvCountdown.setTextColor(parsedColor)
+            }
 
         Glide.with(this)
             .asGif()
