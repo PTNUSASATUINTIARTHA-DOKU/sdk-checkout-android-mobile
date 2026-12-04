@@ -67,6 +67,7 @@
                 app:cardElevation="0dp"
                 app:strokeColor="#ABB4C0"
                 android:id="@+id/btnDownloadQr"
+                android:visibility="visible"
                 app:strokeWidth="1dp">
 
                 <TextView
@@ -81,6 +82,125 @@
                     android:gravity="center"/>
 
             </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:id="@+id/deepLinkView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:orientation="horizontal">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/btnDokuWallet"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="9dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_marginTop="12dp"
+                        android:background="#FFFFFF"
+                        app:cardCornerRadius="4dp"
+                        app:cardElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/btnDownloadQrSquare"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:strokeColor="#ABB4C0"
+                        app:strokeWidth="1dp">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginRight="10dp"
+                                android:fontFamily="@font/din_next_lt_pro"
+                                android:gravity="center"
+                                android:text="Pay with"
+                                android:textColor="#2C333C"
+                                android:textFontWeight="500"
+                                android:textSize="14sp" />
+
+                            <ImageView
+                                android:layout_width="50dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_dw" />
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+                    <View
+                        android:id="@+id/viewRibbonFold"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginStart="-2dp"
+                        android:background="@drawable/bg_ribboon_fold"
+                        app:layout_constraintEnd_toStartOf="@+id/cardPayment"
+                        app:layout_constraintTop_toBottomOf="@+id/layoutRibbonBadge" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutRibbonBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-10dp"
+                        android:background="@drawable/bg_ribbon_orange"
+                        android:elevation="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp"
+                        app:layout_constraintStart_toStartOf="@+id/cardPayment"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <!-- Icon Petir/Fast -->
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginEnd="4dp"
+                            android:src="@drawable/ic_bolt"
+                            app:tint="#FFFFFF" />
+
+                        <!-- Teks Fast -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Fast"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnDownloadQrSquare"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="#FFFFFF"
+                    android:layout_marginTop="12dp"
+                    app:cardCornerRadius="4dp"
+                    app:cardElevation="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:strokeColor="#ABB4C0"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_download_single" />
+
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
         </LinearLayout>
 

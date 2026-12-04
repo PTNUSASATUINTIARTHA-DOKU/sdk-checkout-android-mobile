@@ -15,5 +15,6 @@ data class PaymentRequest (
     val client_id: String? = null,
     val data: String? = null,
     val channel_id: String? = null,
-    val installment: InstallmentRequest? = null
+    val installment: InstallmentRequest? = null,
+    val web_version: String? = null,
 ): Serializable

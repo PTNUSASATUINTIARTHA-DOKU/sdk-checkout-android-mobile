@@ -14,5 +14,8 @@ data class QRISPaymentResponse(
     val systrace: Int?,
 
     @SerializedName("access_token")
-    val accessToken: String?
+    val accessToken: String?,
+
+    @SerializedName("deeplink_url")
+    val deeplinkUrl: String?
 ): Serializable

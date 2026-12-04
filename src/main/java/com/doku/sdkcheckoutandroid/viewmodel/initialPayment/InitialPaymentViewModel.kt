@@ -123,6 +123,8 @@ class InitialPaymentViewModel(private val repository: TransactionRepository, pri
                 PaymentMethodEnum.QRIS -> {
                     val request = PaymentRequest(
                         token_id = _tokenIdResponse.value ?: "",
+                        web_version = "V2",
+                        callback_url = "${DokuConfig.baseUrl}/checkout-link-v2/${_tokenIdResponse.value ?: ""}",
                     )
                     viewModelScope.launch {
                         isLoading.postValue(true)

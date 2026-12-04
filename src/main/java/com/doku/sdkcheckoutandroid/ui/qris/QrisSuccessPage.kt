@@ -1,9 +1,11 @@
 package com.doku.sdkcheckoutandroid.ui.qris
 
 import android.content.ContentValues
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
@@ -13,6 +15,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.doku.sdkcheckoutandroid.PaymentBottomSheet
 import com.doku.sdkcheckoutandroid.PaymentBottomSheetListener
 import com.doku.sdkcheckoutandroid.databinding.FragmentQrisSuccessPageBinding
@@ -26,6 +29,8 @@ import com.doku.sdkcheckoutandroid.viewmodel.initialPayment.InitialPaymentViewMo
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
 import com.google.zxing.common.BitMatrix
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class QrisSuccessPage(
     private val listener: PaymentBottomSheetListener
@@ -73,8 +78,6 @@ class QrisSuccessPage(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        updateBottomSheetFunctional()
-
         val nmidTv = fragmentQrisSuccessPageBinding.tvNmid
         nmidTv.setText("NMID: ${response?.nmid}")
 
@@ -83,13 +86,58 @@ class QrisSuccessPage(
         val qrImage = fragmentQrisSuccessPageBinding.ivQrCode
         qrImage.setImageBitmap(qr)
 
+        if (response?.deeplinkUrl?.isNotEmpty() ?: false) {
+            val basicButtonDownload = fragmentQrisSuccessPageBinding.btnDownloadQr
+            basicButtonDownload.visibility = View.GONE
+            val deeplinkView = fragmentQrisSuccessPageBinding.deepLinkView
+            deeplinkView.visibility = View.VISIBLE
+            val deeplinkUrl = response?.deeplinkUrl ?: ""
+            val deeplinkButton = fragmentQrisSuccessPageBinding.btnDokuWallet
+            deeplinkButton.setOnClickListener {
+                try {
+                    lifecycleScope.launch {
+                        delay(500)
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(deeplinkUrl)))
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Toast.makeText(requireContext(), "Error opening app", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            val downloadButtonSquare = fragmentQrisSuccessPageBinding.btnDownloadQrSquare
+            downloadButtonSquare.setOnClickListener {
+                val filename = "qris_${System.currentTimeMillis()}.png"
+
+                val values = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, filename)
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/YourAppFolder")
+                }
+
+                val uri = requireContext().contentResolver.insert(
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values
+                )
+
+                uri?.let {
+                    requireContext().contentResolver.openOutputStream(it).use { out ->
+                        if(qr != null)
+                            qr.compress(Bitmap.CompressFormat.PNG, 100, out!!)
+                    }
+                    Toast.makeText(requireContext(), "Saved to Gallery", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
+        updateBottomSheetFunctional()
+
         val changePaymentMethod = fragmentQrisSuccessPageBinding.btnChangePaymentMethod
         DokuConfig.colorPallete
             ?.takeIf { it.isNotBlank() }
             ?.let { color ->
-            val parsedColor = Color.parseColor(color)
-            changePaymentMethod.setTextColor(parsedColor)
-        }
+                val parsedColor = Color.parseColor(color)
+                changePaymentMethod.setTextColor(parsedColor)
+            }
         changePaymentMethod.setOnClickListener {
             val sheet = ChangePaymentMethodBottomSheet{
                 paymentViewModel.selectedPaymentMethod.value = null
